@@ -138,26 +138,6 @@ class ReportPortalDownloader:
             if debug:
                 print(f"    [DEBUG] Method 2 failed: {e}")
 
-        # Method 3: Try with UUID in path
-        try:
-            url = f"{self.api_url}/log/uuid/{item_id}"
-            if debug:
-                print(f"    [DEBUG] Trying URL: {url}")
-
-            response = self.session.get(url)
-            response.raise_for_status()
-            logs = [response.json()]  # Single log object
-
-            if debug:
-                print(f"    [DEBUG] Method 3 (uuid path) returned {len(logs)} logs")
-
-            if logs:
-                return logs
-
-        except requests.exceptions.RequestException as e:
-            if debug:
-                print(f"    [DEBUG] Method 3 failed: {e}")
-
         return all_logs
 
     def download_log_file(self, binary_content_id, output_path, log_id=None, debug=False):
